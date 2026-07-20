@@ -12,7 +12,7 @@
 <style>
 :root{
   --orange:#b8431f; --orange-hot:#d05a31; --orange-deep:#8f2f12;
-  --cream:#faf3e7; --sand:#e8d5b5; --teal:#0f6e6b; --ink:#20130c;
+  --cream:#faf3e7; --sand:#e8d5b5; --teal:#0f6e6b; --ink:#1a0f08;
   --card:#fffdf8;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -21,83 +21,107 @@ body{font-family:'Tajawal',sans-serif;background:var(--ink);color:var(--cream);o
 canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
-main{position:relative;z-index:2}
-section{padding:110px 6vw;max-width:1200px;margin:0 auto}
+main{position:relative;z-index:2;perspective:1400px}
+section{padding:120px 6vw;max-width:1200px;margin:0 auto;transform-style:preserve-3d}
 
 /* ===== HERO ===== */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:70px}
-.hero-badge{background:rgba(208,90,49,.15);border:1px solid rgba(208,90,49,.45);color:#ffb694;
-  padding:8px 22px;border-radius:100px;font-size:15px;font-weight:700;letter-spacing:.5px;backdrop-filter:blur(6px)}
-.hero h1{font-size:clamp(64px,12vw,150px);font-weight:900;line-height:1.05;margin:18px 0 6px;
-  background:linear-gradient(160deg,#fff 20%,#ffb694 55%,var(--orange-hot));-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 12px 44px rgba(208,90,49,.45));transform-style:preserve-3d}
-.hero h2{font-size:clamp(20px,3.4vw,34px);font-weight:800;color:var(--cream)}
-.hero p.sub{margin-top:14px;font-size:clamp(15px,2vw,19px);color:#cbb9a6;max-width:560px;line-height:1.9}
-.cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:16px 34px;border-radius:16px;font-family:inherit;
-  font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;border:none;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:60px}
+.hero-badge{background:rgba(208,90,49,.14);border:1px solid rgba(208,90,49,.4);color:#ffb694;
+  padding:9px 26px;border-radius:100px;font-size:15px;font-weight:700;letter-spacing:.4px;backdrop-filter:blur(6px);
+  transform:translateZ(40px)}
+.hero h1{font-size:clamp(70px,13vw,170px);font-weight:900;line-height:1.02;margin:16px 0 4px;
+  background:linear-gradient(160deg,#fff 15%,#ffb694 50%,var(--orange-hot) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 16px 50px rgba(208,90,49,.5));transform-style:preserve-3d;will-change:transform}
+.hero h2{font-size:clamp(21px,3.6vw,36px);font-weight:800;color:var(--cream);transform:translateZ(30px)}
+.hero p.sub{margin-top:14px;font-size:clamp(15px,2vw,19px);color:#cbb9a6;max-width:580px;line-height:1.95;transform:translateZ(20px)}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;justify-content:center;transform:translateZ(50px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 36px;border-radius:16px;font-family:inherit;
+  font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;border:none;transition:transform .25s,box-shadow .25s}
+.btn svg{width:20px;height:20px;flex:none}
 .btn-primary{background:linear-gradient(135deg,var(--orange-hot),var(--orange-deep));color:#fff;
-  box-shadow:0 14px 40px rgba(208,90,49,.45),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn-primary:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 22px 60px rgba(208,90,49,.6)}
+  box-shadow:0 16px 44px rgba(208,90,49,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 24px 64px rgba(208,90,49,.65)}
 .btn-ghost{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
 .btn-ghost:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
-.mascot-float{width:clamp(120px,17vw,190px);margin-top:44px;border-radius:32px;
-  box-shadow:0 30px 80px rgba(208,90,49,.5);animation:bob 4.5s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes bob{0%,100%{transform:translateY(0) rotateZ(-2deg)}50%{transform:translateY(-22px) rotateZ(2deg)}}
-.scroll-hint{margin-top:52px;color:#8d7a67;font-size:14px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.mascot-stage{margin-top:48px;position:relative;transform-style:preserve-3d}
+.mascot-ring{position:absolute;inset:-26px;border:1.5px solid rgba(208,90,49,.4);border-radius:50%;
+  animation:spin 14s linear infinite;transform:rotateX(68deg)}
+.mascot-ring.r2{inset:-44px;border-color:rgba(15,110,107,.3);animation-duration:22s;animation-direction:reverse}
+@keyframes spin{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.mascot-float{width:clamp(120px,16vw,180px);border-radius:30px;display:block;
+  box-shadow:0 34px 90px rgba(208,90,49,.55);animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotateZ(-2deg)}50%{transform:translateY(-20px) rotateZ(2deg)}}
+.scroll-hint{margin-top:56px;color:#8d7a67;font-size:13.5px;letter-spacing:2px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 
-/* ===== SECTION TITLES ===== */
-.sec-title{font-size:clamp(30px,5.4vw,52px);font-weight:900;text-align:center;margin-bottom:10px}
+/* ===== TITLES ===== */
+.sec-title{font-size:clamp(30px,5.4vw,54px);font-weight:900;text-align:center;margin-bottom:10px}
 .sec-title .hl{color:var(--orange-hot)}
-.sec-sub{color:#cbb9a6;text-align:center;font-size:17px;margin-bottom:64px;line-height:1.9}
+.sec-sub{color:#cbb9a6;text-align:center;font-size:17px;margin-bottom:60px;line-height:1.9}
 
-/* ===== 3D PHONE CARDS ===== */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:44px;perspective:1600px}
-.step{transform-style:preserve-3d;transition:transform .18s ease-out}
-.phone{position:relative;border-radius:38px;padding:12px;background:linear-gradient(160deg,#3a2418,#160b06);
-  box-shadow:0 32px 90px rgba(0,0,0,.65),0 6px 18px rgba(208,90,49,.25),inset 0 1px 0 rgba(255,255,255,.08);
-  transform:translateZ(30px)}
-.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:88px;height:20px;
-  background:#0a0503;border-radius:0 0 14px 14px;z-index:3}
-.phone video{display:block;width:100%;aspect-ratio:9/15.5;object-fit:cover;border-radius:28px;background:#0a0503}
-.step-num{position:absolute;top:-24px;right:-14px;width:58px;height:58px;border-radius:50%;z-index:4;
-  background:linear-gradient(135deg,var(--orange-hot),var(--orange-deep));display:flex;align-items:center;justify-content:center;
-  font-size:26px;font-weight:900;color:#fff;box-shadow:0 10px 26px rgba(208,90,49,.55);transform:translateZ(60px)}
-.step h3{margin-top:26px;font-size:22px;font-weight:800;text-align:center;transform:translateZ(40px)}
-.step p{margin-top:8px;color:#cbb9a6;text-align:center;font-size:15.5px;line-height:1.9;transform:translateZ(25px)}
+/* ===== CINEMA (anime opening) ===== */
+.cinema-wrap{perspective:1800px}
+.cinema{position:relative;border-radius:26px;padding:14px;transform-style:preserve-3d;transition:transform .15s ease-out;
+  background:linear-gradient(160deg,#3d2313,#150a04);
+  box-shadow:0 60px 140px rgba(0,0,0,.75),0 10px 30px rgba(208,90,49,.3),inset 0 1px 0 rgba(255,255,255,.09)}
+.cinema::after{content:"";position:absolute;inset:14px;border-radius:16px;pointer-events:none;
+  box-shadow:inset 0 0 80px rgba(208,90,49,.18)}
+.cinema video{display:block;width:100%;border-radius:16px;background:#000}
+.cinema .glow{position:absolute;inset:-40px;z-index:-1;border-radius:60px;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(208,90,49,.35),transparent 70%);filter:blur(30px)}
+.sound-toggle{position:absolute;bottom:30px;left:30px;z-index:5;background:rgba(10,5,3,.7);border:1px solid rgba(255,255,255,.25);
+  color:var(--cream);font-family:inherit;font-weight:800;font-size:14.5px;padding:10px 20px;border-radius:100px;cursor:pointer;
+  backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px;transition:background .2s}
+.sound-toggle:hover{background:rgba(208,90,49,.5)}
+.sound-toggle svg{width:17px;height:17px}
 
-/* ===== DEMO STRIP ===== */
-.demo-card{margin-top:26px;background:linear-gradient(135deg,rgba(208,90,49,.16),rgba(15,110,107,.14));
-  border:1px solid rgba(208,90,49,.35);border-radius:30px;padding:48px 40px;text-align:center;backdrop-filter:blur(10px);
-  transform-style:preserve-3d;transition:transform .18s ease-out}
-.demo-card h3{font-size:clamp(22px,3.4vw,32px);font-weight:900}
-.demo-card p{color:#cbb9a6;margin:12px 0 24px;font-size:16.5px;line-height:1.9}
-.demo-num{direction:ltr;display:inline-block;font-size:clamp(22px,4vw,34px);font-weight:900;color:#ffb694;letter-spacing:1.5px}
+/* ===== STEPS (glass 3D cards) ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px;perspective:1600px}
+.step{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;
+  background:linear-gradient(155deg,rgba(255,253,248,.07),rgba(255,253,248,.02));
+  border:1px solid rgba(232,213,181,.2);border-radius:28px;padding:44px 30px 38px;backdrop-filter:blur(12px);
+  box-shadow:0 34px 90px rgba(0,0,0,.55)}
+.step .icon{width:74px;height:74px;border-radius:22px;margin:0 auto;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--orange-hot),var(--orange-deep));
+  box-shadow:0 14px 34px rgba(208,90,49,.5),inset 0 1px 0 rgba(255,255,255,.3);transform:translateZ(55px)}
+.step .icon svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.step .k{position:absolute;top:18px;right:22px;font-size:15px;font-weight:900;color:#8d7a67;letter-spacing:1px;transform:translateZ(30px)}
+.step h3{margin-top:24px;font-size:21.5px;font-weight:800;text-align:center;transform:translateZ(40px)}
+.step p{margin-top:9px;color:#cbb9a6;text-align:center;font-size:15.5px;line-height:1.9;transform:translateZ(25px)}
+
+/* ===== DEMO ===== */
+.demo-card{margin-top:64px;background:linear-gradient(135deg,rgba(208,90,49,.15),rgba(15,110,107,.13));
+  border:1px solid rgba(208,90,49,.32);border-radius:30px;padding:50px 40px;text-align:center;backdrop-filter:blur(10px);
+  transform-style:preserve-3d;transition:transform .15s ease-out}
+.demo-card h3{font-size:clamp(22px,3.4vw,32px);font-weight:900;transform:translateZ(30px)}
+.demo-card p{color:#cbb9a6;margin:12px 0 26px;font-size:16.5px;line-height:1.9}
+.demo-num{direction:ltr;display:inline-block;font-size:clamp(21px,3.6vw,32px);font-weight:900;color:#fff;letter-spacing:1.5px}
+.demo-note{margin-top:14px;font-size:13.5px;color:#8d7a67}
 
 /* ===== PRICING ===== */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;perspective:1500px}
 .plan{background:var(--card);color:var(--ink);border-radius:28px;padding:38px 30px;position:relative;
-  transform-style:preserve-3d;transition:transform .18s ease-out;box-shadow:0 26px 70px rgba(0,0,0,.5)}
-.plan.mid{background:linear-gradient(160deg,#d05a31,#8f2f12);color:#fff;transform:scale(1.05)}
+  transform-style:preserve-3d;transition:transform .15s ease-out;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.plan.mid{background:linear-gradient(160deg,#d05a31,#8f2f12);color:#fff}
 .plan .tag{position:absolute;top:-15px;right:26px;background:var(--teal);color:#fff;font-size:13px;font-weight:800;
-  padding:6px 18px;border-radius:100px;box-shadow:0 8px 20px rgba(15,110,107,.5)}
+  padding:6px 18px;border-radius:100px;box-shadow:0 8px 20px rgba(15,110,107,.5);transform:translateZ(40px)}
 .plan h4{font-size:20px;font-weight:800}
 .plan .price{font-size:46px;font-weight:900;margin:10px 0 2px}
 .plan .price span{font-size:16px;font-weight:700;opacity:.75}
 .plan ul{list-style:none;margin-top:20px}
 .plan li{padding:9px 0;font-size:15.5px;border-bottom:1px dashed rgba(0,0,0,.1)}
 .plan.mid li{border-color:rgba(255,255,255,.2)}
-.plan li::before{content:"✓";font-weight:900;margin-left:9px;color:var(--teal)}
-.plan.mid li::before{color:#ffd9a8}
+.plan li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--teal);
+  margin-left:11px;transform:rotate(45deg)}
+.plan.mid li::before{background:#ffd9a8}
 
 /* ===== WAITLIST ===== */
-.wait{position:relative}
 .wait-card{background:linear-gradient(150deg,rgba(255,253,248,.06),rgba(255,253,248,.02));
-  border:1px solid rgba(232,213,181,.22);border-radius:34px;padding:56px 7vw;backdrop-filter:blur(14px);
-  box-shadow:0 40px 110px rgba(0,0,0,.55);transform-style:preserve-3d;transition:transform .18s ease-out}
-.wait-card h2{font-size:clamp(28px,4.6vw,44px);font-weight:900;text-align:center}
+  border:1px solid rgba(232,213,181,.22);border-radius:34px;padding:58px 7vw;backdrop-filter:blur(14px);
+  box-shadow:0 46px 120px rgba(0,0,0,.6);transform-style:preserve-3d;transition:transform .15s ease-out}
+.wait-card h2{font-size:clamp(28px,4.6vw,44px);font-weight:900;text-align:center;transform:translateZ(35px)}
 .wait-card .p{color:#cbb9a6;text-align:center;margin:14px 0 38px;font-size:17px;line-height:1.9}
+.wait-card .p b{color:#ffd9a8}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .form-grid input,.form-grid select{width:100%;padding:17px 20px;border-radius:15px;border:1px solid rgba(232,213,181,.3);
   background:rgba(10,5,3,.55);color:var(--cream);font-family:inherit;font-size:16px;outline:none;transition:border .2s}
@@ -105,18 +129,16 @@ section{padding:110px 6vw;max-width:1200px;margin:0 auto}
 .form-grid input::placeholder{color:#8d7a67}
 #waitBtn{grid-column:1/-1;justify-content:center;font-size:19px;padding:19px}
 .form-note{grid-column:1/-1;text-align:center;color:#8d7a67;font-size:13.5px}
-.success{display:none;text-align:center;padding:30px 0 6px}
-.success .big{font-size:56px}
-.success h3{font-size:26px;font-weight:900;margin-top:10px;color:#ffd9a8}
-.success p{color:#cbb9a6;margin-top:8px;font-size:16px}
+.success{display:none;text-align:center;padding:26px 0 6px}
+.success h3{font-size:26px;font-weight:900;color:#ffd9a8}
+.success p{color:#cbb9a6;margin-top:10px;font-size:16px}
 
-/* ===== FOOTER ===== */
 footer{position:relative;z-index:2;text-align:center;padding:60px 6vw 44px;color:#8d7a67;font-size:14.5px;border-top:1px solid rgba(232,213,181,.12)}
-footer img{width:56px;border-radius:14px;margin-bottom:14px}
+footer img{width:54px;border-radius:14px;margin-bottom:14px}
 footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
 
-.reveal{opacity:0;transform:translateY(56px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(64px) rotateX(8deg);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0) rotateX(0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -126,17 +148,41 @@ footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
 <main>
 
 <!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-badge">🇸🇦 أول مساعد رد ذكي بلهجتنا — قريب</div>
+<section class="hero">
+  <div class="hero-badge">أول مساعد رد ذكي بلهجتنا — قريب في السعودية</div>
   <h1 id="logo3d">رنه</h1>
   <h2>استقبالك ما ينام.</h2>
   <p class="sub">كل مكالمة تفوتك، فيها زبون يدفع. رنه يرد أول رنة، بالسعودي، ياخذ الطلب — ويرسله لك واتساب قبل لا يروح الزبون لغيرك.</p>
   <div class="cta-row">
-    <a class="btn btn-primary" href="#waitlist">✋ احجز مكانك بقائمة الانتظار</a>
-    <a class="btn btn-ghost" href="tel:+19802273106">📞 اسمع الديمو الحي</a>
+    <a class="btn btn-primary" href="#waitlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      احجز مكانك بقائمة الانتظار</a>
+    <a class="btn btn-ghost" href="tel:+19802273106">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      اسمع الديمو الحي</a>
   </div>
-  <img class="mascot-float" src="mascot.png" alt="رنه">
-  <div class="scroll-hint">⌄ اسحب لتحت</div>
+  <div class="mascot-stage">
+    <div class="mascot-ring"></div>
+    <div class="mascot-ring r2"></div>
+    <img class="mascot-float" src="mascot.png" alt="رنه">
+  </div>
+  <div class="scroll-hint">اسحب لتحت</div>
+</section>
+
+<!-- CINEMA -->
+<section id="film">
+  <h2 class="sec-title reveal">شاهد <span class="hl">رنه</span></h2>
+  <p class="sec-sub reveal">الافتتاحية الرسمية</p>
+  <div class="cinema-wrap reveal">
+    <div class="cinema tilt" data-tilt="6">
+      <div class="glow"></div>
+      <video id="filmVid" src="anime_opening.mp4" autoplay muted loop playsinline></video>
+      <button class="sound-toggle" id="soundBtn" type="button">
+        <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <span id="soundTxt">شغّل الصوت</span>
+      </button>
+    </div>
+  </div>
 </section>
 
 <!-- STEPS -->
@@ -144,34 +190,31 @@ footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
   <h2 class="sec-title reveal">كيف تشتغل <span class="hl">رنه</span>؟</h2>
   <p class="sec-sub reveal">ثلاث خطوات — ولا زبون يضيع بعدها</p>
   <div class="steps">
-    <div class="step tilt reveal">
-      <div class="phone"><div class="step-num">١</div>
-        <video src="clip_hook.mp4" autoplay muted loop playsinline></video>
-      </div>
+    <div class="step tilt reveal" data-tilt="12">
+      <div class="k">٠١</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6"/><line x1="23" y1="1" x2="15" y2="9"/><line x1="15" y1="1" x2="23" y2="9"/></svg></div>
       <h3>مكالمة فاتتك؟</h3>
       <p>مشغول، مغلق، بعد الدوام — الزبون ما ينتظر. كان بيروح لغيرك.</p>
     </div>
-    <div class="step tilt reveal">
-      <div class="phone"><div class="step-num">٢</div>
-        <video src="clip_setup.mp4" autoplay muted loop playsinline></video>
-      </div>
+    <div class="step tilt reveal" data-tilt="12">
+      <div class="k">٠٢</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="16" cy="12" r="3"/></svg></div>
       <h3>حوّل رقمك — دقيقة</h3>
       <p>تحويل مكالمات عادي من جوالك. ما يحتاج تطبيق ولا أجهزة.</p>
     </div>
-    <div class="step tilt reveal">
-      <div class="phone"><div class="step-num">٣</div>
-        <video src="clip_flying.mp4" autoplay muted loop playsinline></video>
-      </div>
+    <div class="step tilt reveal" data-tilt="12">
+      <div class="k">٠٣</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l2-5.4a8.3 8.3 0 0 1-1-4A8.4 8.4 0 0 1 12.5 3a8.4 8.4 0 0 1 8.5 8.5Z"/><path d="M8.5 10.5h.01M12.5 10.5h.01M16.5 10.5h.01"/></svg></div>
       <h3>رنه يرد ويرسل لك الزبون</h3>
       <p>يرد بالسعودي، يفهم الطلب، وياخذ الاسم والرقم — ويوصلك كل شي واتساب.</p>
     </div>
   </div>
 
-  <div class="demo-card tilt reveal" style="margin-top:70px">
-    <h3>🎧 جرّبها بنفسك الحين</h3>
+  <div class="demo-card tilt reveal" data-tilt="5">
+    <h3>جرّبها بنفسك الحين</h3>
     <p>اتصل على رقم الديمو وكلّم رنه كأنك زبون — بتسمع الرد السعودي بأذنك</p>
     <a class="btn btn-primary" href="tel:+19802273106"><span class="demo-num">+1 (980) 227-3106</span></a>
-    <p style="margin-top:14px;font-size:13.5px;color:#8d7a67">رقم تجريبي مؤقت — الأرقام السعودية قريب</p>
+    <div class="demo-note">رقم تجريبي مؤقت — الأرقام السعودية قريب</div>
   </div>
 </section>
 
@@ -180,18 +223,18 @@ footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
   <h2 class="sec-title reveal">أسعار على قد <span class="hl">كل محل</span></h2>
   <p class="sec-sub reveal">أرخص من نص يوم راتب موظف استقبال</p>
   <div class="plans">
-    <div class="plan tilt reveal">
+    <div class="plan tilt reveal" data-tilt="10">
       <h4>البداية</h4>
       <div class="price">١٩٩ <span>ريال/شهر</span></div>
-      <ul><li>رد بعد الدوام وأوقات الانشغال</li><li>~٧٥ مكالمة شهرياً</li><li>الطلبات توصلك واتساب</li><li>لهجة سعودية طبيعية</li></ul>
+      <ul><li>رد بعد الدوام وأوقات الانشغال</li><li>نحو ٧٥ مكالمة شهرياً</li><li>الطلبات توصلك واتساب</li><li>لهجة سعودية طبيعية</li></ul>
     </div>
-    <div class="plan mid tilt reveal">
+    <div class="plan mid tilt reveal" data-tilt="10">
       <div class="tag">الأكثر طلباً</div>
       <h4>الأساسي</h4>
       <div class="price">٣٩٩ <span>ريال/شهر</span></div>
-      <ul><li>رد ٢٤/٧ — ولا مكالمة تفوت</li><li>~٢٠٠ مكالمة شهرياً</li><li>حجز مواعيد مبدئي</li><li>يرد على أسئلة محلك الشائعة</li></ul>
+      <ul><li>رد على مدار الساعة — ولا مكالمة تفوت</li><li>نحو ٢٠٠ مكالمة شهرياً</li><li>حجز مواعيد مبدئي</li><li>يرد على أسئلة محلك الشائعة</li></ul>
     </div>
-    <div class="plan tilt reveal">
+    <div class="plan tilt reveal" data-tilt="10">
       <h4>المحترف</h4>
       <div class="price">٧٩٩ <span>ريال/شهر</span></div>
       <ul><li>كل مزايا الأساسي</li><li>مكالمات أكثر وتقارير</li><li>تخصيص كامل لنشاطك</li><li>أولوية بالدعم</li></ul>
@@ -200,14 +243,14 @@ footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
 </section>
 
 <!-- WAITLIST -->
-<section class="wait" id="waitlist">
-  <div class="wait-card tilt reveal">
-    <h2>🚀 قائمة الانتظار</h2>
-    <p class="p">أول ٢٠ محل يسجلون ياخذون <b style="color:#ffd9a8">شهر مجاني كامل</b> عند الإطلاق. سجّل الحين وبنتواصل معك أول ما نوصل حيّك.</p>
+<section id="waitlist">
+  <div class="wait-card tilt reveal" data-tilt="4">
+    <h2>قائمة الانتظار</h2>
+    <p class="p">أول عشرين محل يسجلون ياخذون <b>شهر مجاني كامل</b> عند الإطلاق. سجّل الحين وبنتواصل معك أول ما نوصل حيّك.</p>
     <form id="waitForm" class="form-grid">
       <input type="text" name="name" placeholder="اسمك" required>
-      <input type="tel" name="phone" placeholder="05xxxxxxxx — جوالك" pattern="[0-9+ ]{9,15}" required>
-      <input type="text" name="business" placeholder="نشاط محلك (تكييف، صالون، عيادة…)" required>
+      <input type="tel" name="phone" placeholder="جوالك 05xxxxxxxx" pattern="[0-9+ ]{9,15}" required>
+      <input type="text" name="business" placeholder="نشاط محلك: تكييف، صالون، عيادة" required>
       <select name="city" required>
         <option value="" disabled selected>مدينتك</option>
         <option>الرياض</option><option>جدة</option><option>الدمام / الخبر</option><option>مكة</option><option>المدينة</option><option>مدينة ثانية</option>
@@ -216,9 +259,8 @@ footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
       <div class="form-note">ما نرسل إزعاج — تواصل واحد عند الإطلاق فقط.</div>
     </form>
     <div class="success" id="waitSuccess">
-      <div class="big">🎉</div>
-      <h3>تم! مكانك محجوز</h3>
-      <p>بنتواصل معك واتساب أول ما تفتح الأماكن. خلّ جوالك قريب 😉</p>
+      <h3>تم — مكانك محجوز</h3>
+      <p>بنتواصل معك واتساب أول ما تفتح الأماكن. خلّ جوالك قريب.</p>
     </div>
   </div>
 </section>
@@ -227,68 +269,93 @@ footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
 
 <footer>
   <img src="mascot.png" alt="رنه">
-  <div>رنه — استقبالك ما ينام · صنع في السعودية 🇸🇦</div>
+  <div>رنه — استقبالك ما ينام · صنع في السعودية</div>
   <div style="margin-top:8px">للتواصل: <a class="wa" href="https://wa.me/966597899919" target="_blank" rel="noopener">واتساب</a></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-/* ================= THREE.JS BACKGROUND ================= */
+/* ================= THREE.JS UNIVERSE ================= */
 (function(){
   if(!window.THREE) return;
   const canvas=document.getElementById('bg');
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   const scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2(0x20130c,0.055);
-  const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,100);
-  camera.position.set(0,0,11);
+  scene.fog=new THREE.FogExp2(0x1a0f08,0.045);
+  const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.1,120);
+  camera.position.set(0,0,12);
 
-  scene.add(new THREE.AmbientLight(0xffe0c2,.55));
-  const key=new THREE.PointLight(0xd05a31,90,60); key.position.set(6,5,8); scene.add(key);
-  const rim=new THREE.PointLight(0x0f9e97,55,60); rim.position.set(-7,-4,6); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffe0c2,.5));
+  const key=new THREE.PointLight(0xd05a31,110,70); key.position.set(7,6,9); scene.add(key);
+  const rim=new THREE.PointLight(0x0f9e97,60,70); rim.position.set(-8,-5,7); scene.add(rim);
+  const back=new THREE.PointLight(0xffb694,40,60); back.position.set(0,8,-8); scene.add(back);
 
-  /* particle field */
-  const N=1600, pos=new Float32Array(N*3), col=new Float32Array(N*3);
+  /* deep particle field */
+  const N=3600, pos=new Float32Array(N*3), col=new Float32Array(N*3);
   const cA=new THREE.Color(0xd05a31), cB=new THREE.Color(0xe8d5b5), cC=new THREE.Color(0x0f9e97);
   for(let i=0;i<N;i++){
-    pos[i*3]=(Math.random()-.5)*46; pos[i*3+1]=(Math.random()-.5)*30; pos[i*3+2]=(Math.random()-.5)*34;
-    const c=Math.random()<.62?cA:(Math.random()<.5?cB:cC);
+    pos[i*3]=(Math.random()-.5)*60; pos[i*3+1]=(Math.random()-.5)*40; pos[i*3+2]=(Math.random()-.5)*50;
+    const c=Math.random()<.6?cA:(Math.random()<.5?cB:cC);
     col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
   }
   const pg=new THREE.BufferGeometry();
   pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
   pg.setAttribute('color',new THREE.BufferAttribute(col,3));
-  const points=new THREE.Points(pg,new THREE.PointsMaterial({size:.075,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
+  const points=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
   scene.add(points);
 
-  /* floating 3D phone */
+  /* metallic torus knot centerpiece */
+  const knot=new THREE.Mesh(
+    new THREE.TorusKnotGeometry(2.3,.62,220,32),
+    new THREE.MeshStandardMaterial({color:0xb8431f,metalness:.85,roughness:.25,emissive:0x581c08,emissiveIntensity:.35})
+  );
+  knot.position.set(6.8,-1.2,-3.5); scene.add(knot);
+
+  /* floating phone + sound waves */
   const phone=new THREE.Group();
-  const body=new THREE.Mesh(
-    new THREE.BoxGeometry(2.15,4.4,.24,4,4,2),
-    new THREE.MeshStandardMaterial({color:0x2a1a10,metalness:.75,roughness:.28})
-  );
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.1,4.3,.24,4,4,2),
+    new THREE.MeshStandardMaterial({color:0x2a1a10,metalness:.8,roughness:.25}));
   phone.add(body);
-  const screen=new THREE.Mesh(
-    new THREE.PlaneGeometry(1.92,4.15),
-    new THREE.MeshStandardMaterial({color:0xd05a31,emissive:0xb8431f,emissiveIntensity:.85,roughness:.4})
-  );
+  const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.88,4.06),
+    new THREE.MeshStandardMaterial({color:0xd05a31,emissive:0xb8431f,emissiveIntensity:.9,roughness:.35}));
   screen.position.z=.125; phone.add(screen);
-  /* sound waves out of the phone */
   const waves=[];
-  for(let i=0;i<4;i++){
-    const t=new THREE.Mesh(new THREE.TorusGeometry(1.5+i*.85,.028,10,90),
-      new THREE.MeshBasicMaterial({color:i%2?0x0f9e97:0xd05a31,transparent:true,opacity:.35-i*.06}));
-    t.rotation.x=Math.PI/2.25; t.position.y=.2; phone.add(t); waves.push(t);
+  for(let i=0;i<5;i++){
+    const t=new THREE.Mesh(new THREE.TorusGeometry(1.4+i*.8,.026,10,90),
+      new THREE.MeshBasicMaterial({color:i%2?0x0f9e97:0xd05a31,transparent:true,opacity:.35-i*.05}));
+    t.rotation.x=Math.PI/2.2; t.position.y=.2; phone.add(t); waves.push(t);
   }
-  phone.position.set(-4.4,.4,2.2); phone.rotation.z=.14; scene.add(phone);
+  phone.position.set(-5,.6,1.6); phone.rotation.z=.15; scene.add(phone);
 
-  /* wireframe sphere far right */
-  const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(3.4,1),
-    new THREE.MeshBasicMaterial({color:0xd05a31,wireframe:true,transparent:true,opacity:.14}));
-  wire.position.set(6.4,-2.4,-4); scene.add(wire);
+  /* glass panels drifting */
+  const panels=[];
+  const panelMat=new THREE.MeshPhysicalMaterial({color:0xe8d5b5,metalness:.1,roughness:.15,transparent:true,opacity:.13,side:THREE.DoubleSide});
+  for(let i=0;i<7;i++){
+    const p=new THREE.Mesh(new THREE.PlaneGeometry(2.4+Math.random()*2,1.5+Math.random()*1.6),panelMat.clone());
+    p.position.set((Math.random()-.5)*26,(Math.random()-.5)*16,-6-Math.random()*14);
+    p.rotation.set(Math.random(),Math.random()*Math.PI,Math.random()*.5);
+    p.userData={rs:.0008+Math.random()*.0015,fs:.3+Math.random()*.7,ph:Math.random()*6};
+    scene.add(p); panels.push(p);
+  }
 
-  let mx=0,my=0,scrollY=0;
+  /* orbiting spheres */
+  const orbs=[];
+  for(let i=0;i<9;i++){
+    const o=new THREE.Mesh(new THREE.SphereGeometry(.16+Math.random()*.22,24,24),
+      new THREE.MeshStandardMaterial({color:i%3?0xd05a31:0x0f9e97,metalness:.6,roughness:.3,emissive:i%3?0x581c08:0x063b39,emissiveIntensity:.5}));
+    o.userData={r:3.5+Math.random()*5,sp:.15+Math.random()*.3,ph:Math.random()*6,yo:(Math.random()-.5)*5};
+    scene.add(o); orbs.push(o);
+  }
+
+  /* wireframe icosahedron */
+  const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(3.6,1),
+    new THREE.MeshBasicMaterial({color:0xd05a31,wireframe:true,transparent:true,opacity:.13}));
+  wire.position.set(-7.5,-6,-8); scene.add(wire);
+
+  let mx=0,my=0,scrollY=0,docH=1;
+  const setH=()=>{docH=Math.max(document.body.scrollHeight-innerHeight,1)};
+  setH(); addEventListener('resize',setH);
   addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2},{passive:true});
   addEventListener('scroll',()=>{scrollY=window.scrollY},{passive:true});
   addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
@@ -296,51 +363,69 @@ footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
 
   const clock=new THREE.Clock();
   (function tick(){
-    const t=clock.getElapsedTime();
-    points.rotation.y=t*.02+scrollY*.0004;
-    points.rotation.x=scrollY*.00025;
-    phone.rotation.y=Math.sin(t*.5)*.35+mx*.25;
-    phone.rotation.x=Math.cos(t*.4)*.12+my*.15;
-    phone.position.y=.4+Math.sin(t*.8)*.3-scrollY*.0016;
-    waves.forEach((w,i)=>{const s=1+((t*.5+i*.28)%1)*.5;w.scale.setScalar(s);w.material.opacity=(.4-i*.06)*(1-((t*.5+i*.28)%1))});
-    wire.rotation.y=t*.12; wire.rotation.x=t*.07;
-    wire.position.y=-2.4+scrollY*.002;
-    camera.position.x+=(mx*.7-camera.position.x)*.04;
-    camera.position.y+=(-my*.5-camera.position.y)*.04;
-    camera.lookAt(0,0,0);
+    const t=clock.getElapsedTime(), sp=scrollY/docH;
+    points.rotation.y=t*.018+sp*1.2;
+    points.rotation.x=sp*.5;
+    knot.rotation.x=t*.22; knot.rotation.y=t*.16;
+    knot.position.y=-1.2+Math.sin(t*.6)*.4+sp*3;
+    knot.position.x=6.8-sp*3.5;
+    phone.rotation.y=Math.sin(t*.5)*.4+mx*.3;
+    phone.rotation.x=Math.cos(t*.4)*.14+my*.18;
+    phone.position.y=.6+Math.sin(t*.8)*.35-sp*5;
+    phone.position.x=-5+sp*2.2;
+    waves.forEach((w,i)=>{const k=1+((t*.55+i*.22)%1)*.6;w.scale.setScalar(k);w.material.opacity=(.4-i*.05)*(1-((t*.55+i*.22)%1))});
+    panels.forEach(p=>{p.rotation.y+=p.userData.rs;p.position.y+=Math.sin(t*p.userData.fs+p.userData.ph)*.0035});
+    orbs.forEach(o=>{const u=o.userData;o.position.set(Math.cos(t*u.sp+u.ph)*u.r,u.yo+Math.sin(t*u.sp*1.4+u.ph)*1.6,Math.sin(t*u.sp+u.ph)*u.r-4)});
+    wire.rotation.y=t*.1; wire.rotation.x=t*.06; wire.position.y=-6+sp*7;
+    camera.position.z=12-sp*3.2;
+    camera.position.x+=(mx*.9-camera.position.x)*.04;
+    camera.position.y+=(-my*.6-sp*1.4-camera.position.y)*.04;
+    camera.lookAt(0,-sp*1.2,0);
     renderer.render(scene,camera);
     requestAnimationFrame(tick);
   })();
 })();
 
-/* ================= 3D TILT CARDS ================= */
+/* 3D tilt (strength via data-tilt) */
 document.querySelectorAll('.tilt').forEach(el=>{
+  const s=parseFloat(el.dataset.tilt||'10');
   el.addEventListener('mousemove',e=>{
     const r=el.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg) translateZ(6px)`;
+    el.style.transform=`rotateY(${x*s}deg) rotateX(${-y*s*.85}deg) translateZ(10px)`;
   });
   el.addEventListener('mouseleave',()=>{el.style.transform='rotateY(0) rotateX(0)'});
 });
 
-/* logo 3D mouse follow */
+/* hero logo mouse depth */
 const logo=document.getElementById('logo3d');
 addEventListener('mousemove',e=>{
   const x=(e.clientX/innerWidth-.5)*2, y=(e.clientY/innerHeight-.5)*2;
-  logo.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`;
+  logo.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*9}deg) translateZ(30px)`;
 },{passive:true});
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* ================= WAITLIST ================= */
+/* film sound toggle */
+const fv=document.getElementById('filmVid'), sb=document.getElementById('soundBtn'), st=document.getElementById('soundTxt'), si=document.getElementById('soundIcon');
+sb.addEventListener('click',()=>{
+  fv.muted=!fv.muted;
+  st.textContent=fv.muted?'شغّل الصوت':'اكتم الصوت';
+  si.innerHTML=fv.muted
+    ?'<path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+    :'<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/>';
+  if(!fv.muted){fv.currentTime=0;fv.play()}
+});
+
+/* waitlist */
 document.getElementById('waitForm').addEventListener('submit',async function(e){
   e.preventDefault();
   const btn=document.getElementById('waitBtn');
-  btn.textContent='ثواني…'; btn.disabled=true;
+  btn.textContent='ثواني'; btn.disabled=true;
   const data=Object.fromEntries(new FormData(this).entries());
-  data._subject='🚀 تسجيل جديد بقائمة انتظار رنه';
+  data._subject='تسجيل جديد بقائمة انتظار رنه';
   data._template='table';
   try{
     const res=await fetch('https://formsubmit.co/ajax/buddy77709@gmail.com',{
@@ -352,7 +437,7 @@ document.getElementById('waitForm').addEventListener('submit',async function(e){
     document.getElementById('waitSuccess').style.display='block';
   }catch(_){
     btn.disabled=false; btn.textContent='سجّلني بقائمة الانتظار';
-    const msg=encodeURIComponent(`أبغى أسجل بقائمة انتظار رنه:\nالاسم: ${data.name}\nالجوال: ${data.phone}\nالنشاط: ${data.business}\nالمدينة: ${data.city}`);
+    const msg=encodeURIComponent('أبغى أسجل بقائمة انتظار رنه:\nالاسم: '+data.name+'\nالجوال: '+data.phone+'\nالنشاط: '+data.business+'\nالمدينة: '+data.city);
     window.open('https://wa.me/966597899919?text='+msg,'_blank');
   }
 });
