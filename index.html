@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رنه — استقبالك ما ينام</title>
+<meta name="description" content="رنه — مساعد الرد الذكي بالسعودي. يرد على مكالماتك الفايتة ويرسل لك الزبون واتساب. انضم لقائمة الانتظار.">
+<link rel="icon" type="image/png" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3GJMHYupJToIyshC859p9pjYKEH/f72e0a6b-2db8-4ca8-99ef-d46e0b82d32b.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#b8431f; --orange-hot:#d05a31; --orange-deep:#8f2f12;
+  --cream:#faf3e7; --sand:#e8d5b5; --teal:#0f6e6b; --ink:#20130c;
+  --card:#fffdf8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2}
+section{padding:110px 6vw;max-width:1200px;margin:0 auto}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:70px}
+.hero-badge{background:rgba(208,90,49,.15);border:1px solid rgba(208,90,49,.45);color:#ffb694;
+  padding:8px 22px;border-radius:100px;font-size:15px;font-weight:700;letter-spacing:.5px;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(64px,12vw,150px);font-weight:900;line-height:1.05;margin:18px 0 6px;
+  background:linear-gradient(160deg,#fff 20%,#ffb694 55%,var(--orange-hot));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 12px 44px rgba(208,90,49,.45));transform-style:preserve-3d}
+.hero h2{font-size:clamp(20px,3.4vw,34px);font-weight:800;color:var(--cream)}
+.hero p.sub{margin-top:14px;font-size:clamp(15px,2vw,19px);color:#cbb9a6;max-width:560px;line-height:1.9}
+.cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:16px 34px;border-radius:16px;font-family:inherit;
+  font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;border:none;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}
+.btn-primary{background:linear-gradient(135deg,var(--orange-hot),var(--orange-deep));color:#fff;
+  box-shadow:0 14px 40px rgba(208,90,49,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 22px 60px rgba(208,90,49,.6)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.btn-ghost:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.mascot-float{width:clamp(120px,17vw,190px);margin-top:44px;border-radius:32px;
+  box-shadow:0 30px 80px rgba(208,90,49,.5);animation:bob 4.5s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes bob{0%,100%{transform:translateY(0) rotateZ(-2deg)}50%{transform:translateY(-22px) rotateZ(2deg)}}
+.scroll-hint{margin-top:52px;color:#8d7a67;font-size:14px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ===== SECTION TITLES ===== */
+.sec-title{font-size:clamp(30px,5.4vw,52px);font-weight:900;text-align:center;margin-bottom:10px}
+.sec-title .hl{color:var(--orange-hot)}
+.sec-sub{color:#cbb9a6;text-align:center;font-size:17px;margin-bottom:64px;line-height:1.9}
+
+/* ===== 3D PHONE CARDS ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:44px;perspective:1600px}
+.step{transform-style:preserve-3d;transition:transform .18s ease-out}
+.phone{position:relative;border-radius:38px;padding:12px;background:linear-gradient(160deg,#3a2418,#160b06);
+  box-shadow:0 32px 90px rgba(0,0,0,.65),0 6px 18px rgba(208,90,49,.25),inset 0 1px 0 rgba(255,255,255,.08);
+  transform:translateZ(30px)}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:88px;height:20px;
+  background:#0a0503;border-radius:0 0 14px 14px;z-index:3}
+.phone video{display:block;width:100%;aspect-ratio:9/15.5;object-fit:cover;border-radius:28px;background:#0a0503}
+.step-num{position:absolute;top:-24px;right:-14px;width:58px;height:58px;border-radius:50%;z-index:4;
+  background:linear-gradient(135deg,var(--orange-hot),var(--orange-deep));display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:900;color:#fff;box-shadow:0 10px 26px rgba(208,90,49,.55);transform:translateZ(60px)}
+.step h3{margin-top:26px;font-size:22px;font-weight:800;text-align:center;transform:translateZ(40px)}
+.step p{margin-top:8px;color:#cbb9a6;text-align:center;font-size:15.5px;line-height:1.9;transform:translateZ(25px)}
+
+/* ===== DEMO STRIP ===== */
+.demo-card{margin-top:26px;background:linear-gradient(135deg,rgba(208,90,49,.16),rgba(15,110,107,.14));
+  border:1px solid rgba(208,90,49,.35);border-radius:30px;padding:48px 40px;text-align:center;backdrop-filter:blur(10px);
+  transform-style:preserve-3d;transition:transform .18s ease-out}
+.demo-card h3{font-size:clamp(22px,3.4vw,32px);font-weight:900}
+.demo-card p{color:#cbb9a6;margin:12px 0 24px;font-size:16.5px;line-height:1.9}
+.demo-num{direction:ltr;display:inline-block;font-size:clamp(22px,4vw,34px);font-weight:900;color:#ffb694;letter-spacing:1.5px}
+
+/* ===== PRICING ===== */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;perspective:1500px}
+.plan{background:var(--card);color:var(--ink);border-radius:28px;padding:38px 30px;position:relative;
+  transform-style:preserve-3d;transition:transform .18s ease-out;box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.plan.mid{background:linear-gradient(160deg,#d05a31,#8f2f12);color:#fff;transform:scale(1.05)}
+.plan .tag{position:absolute;top:-15px;right:26px;background:var(--teal);color:#fff;font-size:13px;font-weight:800;
+  padding:6px 18px;border-radius:100px;box-shadow:0 8px 20px rgba(15,110,107,.5)}
+.plan h4{font-size:20px;font-weight:800}
+.plan .price{font-size:46px;font-weight:900;margin:10px 0 2px}
+.plan .price span{font-size:16px;font-weight:700;opacity:.75}
+.plan ul{list-style:none;margin-top:20px}
+.plan li{padding:9px 0;font-size:15.5px;border-bottom:1px dashed rgba(0,0,0,.1)}
+.plan.mid li{border-color:rgba(255,255,255,.2)}
+.plan li::before{content:"✓";font-weight:900;margin-left:9px;color:var(--teal)}
+.plan.mid li::before{color:#ffd9a8}
+
+/* ===== WAITLIST ===== */
+.wait{position:relative}
+.wait-card{background:linear-gradient(150deg,rgba(255,253,248,.06),rgba(255,253,248,.02));
+  border:1px solid rgba(232,213,181,.22);border-radius:34px;padding:56px 7vw;backdrop-filter:blur(14px);
+  box-shadow:0 40px 110px rgba(0,0,0,.55);transform-style:preserve-3d;transition:transform .18s ease-out}
+.wait-card h2{font-size:clamp(28px,4.6vw,44px);font-weight:900;text-align:center}
+.wait-card .p{color:#cbb9a6;text-align:center;margin:14px 0 38px;font-size:17px;line-height:1.9}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.form-grid input,.form-grid select{width:100%;padding:17px 20px;border-radius:15px;border:1px solid rgba(232,213,181,.3);
+  background:rgba(10,5,3,.55);color:var(--cream);font-family:inherit;font-size:16px;outline:none;transition:border .2s}
+.form-grid input:focus,.form-grid select:focus{border-color:var(--orange-hot)}
+.form-grid input::placeholder{color:#8d7a67}
+#waitBtn{grid-column:1/-1;justify-content:center;font-size:19px;padding:19px}
+.form-note{grid-column:1/-1;text-align:center;color:#8d7a67;font-size:13.5px}
+.success{display:none;text-align:center;padding:30px 0 6px}
+.success .big{font-size:56px}
+.success h3{font-size:26px;font-weight:900;margin-top:10px;color:#ffd9a8}
+.success p{color:#cbb9a6;margin-top:8px;font-size:16px}
+
+/* ===== FOOTER ===== */
+footer{position:relative;z-index:2;text-align:center;padding:60px 6vw 44px;color:#8d7a67;font-size:14.5px;border-top:1px solid rgba(232,213,181,.12)}
+footer img{width:56px;border-radius:14px;margin-bottom:14px}
+footer .wa{color:#ffb694;text-decoration:none;font-weight:700}
+
+.reveal{opacity:0;transform:translateY(56px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="noise"></div>
+<main>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge">🇸🇦 أول مساعد رد ذكي بلهجتنا — قريب</div>
+  <h1 id="logo3d">رنه</h1>
+  <h2>استقبالك ما ينام.</h2>
+  <p class="sub">كل مكالمة تفوتك، فيها زبون يدفع. رنه يرد أول رنة، بالسعودي، ياخذ الطلب — ويرسله لك واتساب قبل لا يروح الزبون لغيرك.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#waitlist">✋ احجز مكانك بقائمة الانتظار</a>
+    <a class="btn btn-ghost" href="tel:+19802273106">📞 اسمع الديمو الحي</a>
+  </div>
+  <img class="mascot-float" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GJMHYupJToIyshC859p9pjYKEH/f72e0a6b-2db8-4ca8-99ef-d46e0b82d32b.png" alt="رنه">
+  <div class="scroll-hint">⌄ اسحب لتحت</div>
+</section>
+
+<!-- STEPS -->
+<section id="how">
+  <h2 class="sec-title reveal">كيف تشتغل <span class="hl">رنه</span>؟</h2>
+  <p class="sec-sub reveal">ثلاث خطوات — ولا زبون يضيع بعدها</p>
+  <div class="steps">
+    <div class="step tilt reveal">
+      <div class="phone"><div class="step-num">١</div>
+        <video src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GJMHYupJToIyshC859p9pjYKEH/11c21236-740c-4b36-a97c-5eeb93fa1176.mp4" autoplay muted loop playsinline></video>
+      </div>
+      <h3>مكالمة فاتتك؟</h3>
+      <p>مشغول، مغلق، بعد الدوام — الزبون ما ينتظر. كان بيروح لغيرك.</p>
+    </div>
+    <div class="step tilt reveal">
+      <div class="phone"><div class="step-num">٢</div>
+        <video src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GJMHYupJToIyshC859p9pjYKEH/2776e9ee-bf3b-4e2e-b960-235c302ebc26.mp4" autoplay muted loop playsinline></video>
+      </div>
+      <h3>حوّل رقمك — دقيقة</h3>
+      <p>تحويل مكالمات عادي من جوالك. ما يحتاج تطبيق ولا أجهزة.</p>
+    </div>
+    <div class="step tilt reveal">
+      <div class="phone"><div class="step-num">٣</div>
+        <video src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GJMHYupJToIyshC859p9pjYKEH/e54c91fc-57ec-465e-a415-7b9572cc547b.mp4" autoplay muted loop playsinline></video>
+      </div>
+      <h3>رنه يرد ويرسل لك الزبون</h3>
+      <p>يرد بالسعودي، يفهم الطلب، وياخذ الاسم والرقم — ويوصلك كل شي واتساب.</p>
+    </div>
+  </div>
+
+  <div class="demo-card tilt reveal" style="margin-top:70px">
+    <h3>🎧 جرّبها بنفسك الحين</h3>
+    <p>اتصل على رقم الديمو وكلّم رنه كأنك زبون — بتسمع الرد السعودي بأذنك</p>
+    <a class="btn btn-primary" href="tel:+19802273106"><span class="demo-num">+1 (980) 227-3106</span></a>
+    <p style="margin-top:14px;font-size:13.5px;color:#8d7a67">رقم تجريبي مؤقت — الأرقام السعودية قريب</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <h2 class="sec-title reveal">أسعار على قد <span class="hl">كل محل</span></h2>
+  <p class="sec-sub reveal">أرخص من نص يوم راتب موظف استقبال</p>
+  <div class="plans">
+    <div class="plan tilt reveal">
+      <h4>البداية</h4>
+      <div class="price">١٩٩ <span>ريال/شهر</span></div>
+      <ul><li>رد بعد الدوام وأوقات الانشغال</li><li>~٧٥ مكالمة شهرياً</li><li>الطلبات توصلك واتساب</li><li>لهجة سعودية طبيعية</li></ul>
+    </div>
+    <div class="plan mid tilt reveal">
+      <div class="tag">الأكثر طلباً</div>
+      <h4>الأساسي</h4>
+      <div class="price">٣٩٩ <span>ريال/شهر</span></div>
+      <ul><li>رد ٢٤/٧ — ولا مكالمة تفوت</li><li>~٢٠٠ مكالمة شهرياً</li><li>حجز مواعيد مبدئي</li><li>يرد على أسئلة محلك الشائعة</li></ul>
+    </div>
+    <div class="plan tilt reveal">
+      <h4>المحترف</h4>
+      <div class="price">٧٩٩ <span>ريال/شهر</span></div>
+      <ul><li>كل مزايا الأساسي</li><li>مكالمات أكثر وتقارير</li><li>تخصيص كامل لنشاطك</li><li>أولوية بالدعم</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="wait" id="waitlist">
+  <div class="wait-card tilt reveal">
+    <h2>🚀 قائمة الانتظار</h2>
+    <p class="p">أول ٢٠ محل يسجلون ياخذون <b style="color:#ffd9a8">شهر مجاني كامل</b> عند الإطلاق. سجّل الحين وبنتواصل معك أول ما نوصل حيّك.</p>
+    <form id="waitForm" class="form-grid">
+      <input type="text" name="name" placeholder="اسمك" required>
+      <input type="tel" name="phone" placeholder="05xxxxxxxx — جوالك" pattern="[0-9+ ]{9,15}" required>
+      <input type="text" name="business" placeholder="نشاط محلك (تكييف، صالون، عيادة…)" required>
+      <select name="city" required>
+        <option value="" disabled selected>مدينتك</option>
+        <option>الرياض</option><option>جدة</option><option>الدمام / الخبر</option><option>مكة</option><option>المدينة</option><option>مدينة ثانية</option>
+      </select>
+      <button class="btn btn-primary" id="waitBtn" type="submit">سجّلني بقائمة الانتظار</button>
+      <div class="form-note">ما نرسل إزعاج — تواصل واحد عند الإطلاق فقط.</div>
+    </form>
+    <div class="success" id="waitSuccess">
+      <div class="big">🎉</div>
+      <h3>تم! مكانك محجوز</h3>
+      <p>بنتواصل معك واتساب أول ما تفتح الأماكن. خلّ جوالك قريب 😉</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GJMHYupJToIyshC859p9pjYKEH/f72e0a6b-2db8-4ca8-99ef-d46e0b82d32b.png" alt="رنه">
+  <div>رنه — استقبالك ما ينام · صنع في السعودية 🇸🇦</div>
+  <div style="margin-top:8px">للتواصل: <a class="wa" href="https://wa.me/966597899919" target="_blank" rel="noopener">واتساب</a></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+/* ================= THREE.JS BACKGROUND ================= */
+(function(){
+  if(!window.THREE) return;
+  const canvas=document.getElementById('bg');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x20130c,0.055);
+  const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,100);
+  camera.position.set(0,0,11);
+
+  scene.add(new THREE.AmbientLight(0xffe0c2,.55));
+  const key=new THREE.PointLight(0xd05a31,90,60); key.position.set(6,5,8); scene.add(key);
+  const rim=new THREE.PointLight(0x0f9e97,55,60); rim.position.set(-7,-4,6); scene.add(rim);
+
+  /* particle field */
+  const N=1600, pos=new Float32Array(N*3), col=new Float32Array(N*3);
+  const cA=new THREE.Color(0xd05a31), cB=new THREE.Color(0xe8d5b5), cC=new THREE.Color(0x0f9e97);
+  for(let i=0;i<N;i++){
+    pos[i*3]=(Math.random()-.5)*46; pos[i*3+1]=(Math.random()-.5)*30; pos[i*3+2]=(Math.random()-.5)*34;
+    const c=Math.random()<.62?cA:(Math.random()<.5?cB:cC);
+    col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+  }
+  const pg=new THREE.BufferGeometry();
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const points=new THREE.Points(pg,new THREE.PointsMaterial({size:.075,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
+  scene.add(points);
+
+  /* floating 3D phone */
+  const phone=new THREE.Group();
+  const body=new THREE.Mesh(
+    new THREE.BoxGeometry(2.15,4.4,.24,4,4,2),
+    new THREE.MeshStandardMaterial({color:0x2a1a10,metalness:.75,roughness:.28})
+  );
+  phone.add(body);
+  const screen=new THREE.Mesh(
+    new THREE.PlaneGeometry(1.92,4.15),
+    new THREE.MeshStandardMaterial({color:0xd05a31,emissive:0xb8431f,emissiveIntensity:.85,roughness:.4})
+  );
+  screen.position.z=.125; phone.add(screen);
+  /* sound waves out of the phone */
+  const waves=[];
+  for(let i=0;i<4;i++){
+    const t=new THREE.Mesh(new THREE.TorusGeometry(1.5+i*.85,.028,10,90),
+      new THREE.MeshBasicMaterial({color:i%2?0x0f9e97:0xd05a31,transparent:true,opacity:.35-i*.06}));
+    t.rotation.x=Math.PI/2.25; t.position.y=.2; phone.add(t); waves.push(t);
+  }
+  phone.position.set(-4.4,.4,2.2); phone.rotation.z=.14; scene.add(phone);
+
+  /* wireframe sphere far right */
+  const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(3.4,1),
+    new THREE.MeshBasicMaterial({color:0xd05a31,wireframe:true,transparent:true,opacity:.14}));
+  wire.position.set(6.4,-2.4,-4); scene.add(wire);
+
+  let mx=0,my=0,scrollY=0;
+  addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2},{passive:true});
+  addEventListener('scroll',()=>{scrollY=window.scrollY},{passive:true});
+  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+  renderer.setSize(innerWidth,innerHeight);
+
+  const clock=new THREE.Clock();
+  (function tick(){
+    const t=clock.getElapsedTime();
+    points.rotation.y=t*.02+scrollY*.0004;
+    points.rotation.x=scrollY*.00025;
+    phone.rotation.y=Math.sin(t*.5)*.35+mx*.25;
+    phone.rotation.x=Math.cos(t*.4)*.12+my*.15;
+    phone.position.y=.4+Math.sin(t*.8)*.3-scrollY*.0016;
+    waves.forEach((w,i)=>{const s=1+((t*.5+i*.28)%1)*.5;w.scale.setScalar(s);w.material.opacity=(.4-i*.06)*(1-((t*.5+i*.28)%1))});
+    wire.rotation.y=t*.12; wire.rotation.x=t*.07;
+    wire.position.y=-2.4+scrollY*.002;
+    camera.position.x+=(mx*.7-camera.position.x)*.04;
+    camera.position.y+=(-my*.5-camera.position.y)*.04;
+    camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ================= 3D TILT CARDS ================= */
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg) translateZ(6px)`;
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform='rotateY(0) rotateX(0)'});
+});
+
+/* logo 3D mouse follow */
+const logo=document.getElementById('logo3d');
+addEventListener('mousemove',e=>{
+  const x=(e.clientX/innerWidth-.5)*2, y=(e.clientY/innerHeight-.5)*2;
+  logo.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`;
+},{passive:true});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ================= WAITLIST ================= */
+document.getElementById('waitForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('waitBtn');
+  btn.textContent='ثواني…'; btn.disabled=true;
+  const data=Object.fromEntries(new FormData(this).entries());
+  data._subject='🚀 تسجيل جديد بقائمة انتظار رنه';
+  data._template='table';
+  try{
+    const res=await fetch('https://formsubmit.co/ajax/buddy77709@gmail.com',{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    });
+    if(!res.ok) throw 0;
+    this.style.display='none';
+    document.getElementById('waitSuccess').style.display='block';
+  }catch(_){
+    btn.disabled=false; btn.textContent='سجّلني بقائمة الانتظار';
+    const msg=encodeURIComponent(`أبغى أسجل بقائمة انتظار رنه:\nالاسم: ${data.name}\nالجوال: ${data.phone}\nالنشاط: ${data.business}\nالمدينة: ${data.city}`);
+    window.open('https://wa.me/966597899919?text='+msg,'_blank');
+  }
+});
+</script>
+</body>
+</html>
